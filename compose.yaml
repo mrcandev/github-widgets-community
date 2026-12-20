@@ -1,0 +1,10 @@
+services:
+  widgets:
+    build: .
+    ports:
+      - "127.0.0.1:${WIDGET_PORT:-18931}:18931"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m

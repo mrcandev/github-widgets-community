@@ -1,0 +1,19 @@
+# mrcan.dev Widgets
+
+> Build SVG cards for a GitHub profile or a public repository. The editor includes 26 designs and 30 languages. Support is optional through GitHub Sponsors.
+
+## Tools
+- [Editor](https://widgets.mrcan.dev/): enter a public username and optionally owner/repository.
+- [Setup guide](https://widgets.mrcan.dev/guide-en.html): install the optional Pages workflow and understand static SVGs.
+- [Card reference](https://widgets.mrcan.dev/llms-full.txt): data sources, fields and limitations.
+
+## Interpretation
+Never present demo amounts or checklist entries as actual project data. Snapshot timestamps are not real-time statistics.
+
+- [Example](https://widgets.mrcan.dev/v1/profile.svg?user=octocat&theme=dark)
+- [Request counts](https://widgets.mrcan.dev/api/stats) count successful requests only.
+- Eleven button presets generate an SVG file and a Markdown link. External profiles require their own URLs.
+
+## Source and support
+- [GitHub Widgets Community](https://github.com/mrcandev/github-widgets-community) includes the editor, Docker server and Actions generator under AGPL-3.0-only.
+- [Sponsor the maintainer](https://github.com/sponsors/mrcandev) to help cover hosting and maintenance.

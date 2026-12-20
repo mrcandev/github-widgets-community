@@ -1,0 +1,50 @@
+name: Test and publish container
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: community-container
+  cancel-in-progress: false
+jobs:
+  image:
+    if: github.repository == 'mrcandev/github-widgets-community' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/mrcandev/github-widgets-community
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node verify.js
+      - run: node verify-community.js
+      - name: Build and test the image
+        run: |
+          docker build -t "$IMAGE:$GITHUB_SHA" .
+          docker run --rm --read-only --network none --cap-drop ALL "$IMAGE:$GITHUB_SHA" node -e '
+            const s=require("./server").start().listen(18931,"127.0.0.1",async()=>{
+              try {
+                for (const path of ["/healthz","/","/agpl.txt","/actions-kit.zip"]) {
+                  const r=await fetch("http://127.0.0.1:18931"+path)
+                  if(!r.ok)throw Error(path)
+                  await r.arrayBuffer()
+                }
+              } finally {s.close()}
+            })'
+      - name: Publish the tested image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:latest"
+          docker push "$IMAGE:latest"

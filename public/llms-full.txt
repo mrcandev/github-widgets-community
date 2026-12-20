@@ -1,0 +1,53 @@
+# GitHub cards
+
+The editor generates downloadable SVG files. Enter a public GitHub login and optionally a public repository in owner/name form. The repository may be owned by a different account. No sign-in or secret is needed. The public user and repository identifiers are sent to GitHub. Financial examples and checklist entries are processed in the browser.
+
+## Hosting options
+
+GitHub Pages serves static files. Its browser-only editor reads public REST endpoints and cannot read the full GitHub contribution calendar. Run the generator in the Actions kit for the calendar and periodically refreshed SVG files. A separate server mode supports on-demand image URLs. Do not assume an API endpoint exists on a static Pages domain.
+
+## Card definitions
+
+- streak and streak-small show consecutive days, remaining days toward 365 and seven daily totals.
+- calendar shows the last 91 calendar days. trend displays 30 days. weekday groups contributions over the rolling year. peak identifies the most active day. months includes the latest six calendar months. goals uses the current streak and the longest run within the rolling year.
+- For SimerayCom/tugra the project card embeds the official mark. Other projects show their owner avatar unless a local image is selected for a snapshot.
+- profile shows followers and public repository count. project shows stars and forks.
+- languages ranks the largest five languages by fraction of code bytes, not proficiency.
+- contributors lists up to five public accounts with GitHub contributor counts.
+- files checks GitHub metadata for README, license, contributing, code of conduct and pull request template.
+- issues splits open issues and pull requests when one API page suffices.
+- runs shows the latest ten completed GitHub Actions runs, newest on the right. A check marks success, a cross marks failure, a dash covers other results.
+- release shows the first non-draft stable version in the latest 30 releases, with downloads of uploaded assets only.
+- milestone uses the first open milestone by due date and counts open and closed items.
+- stars compares public stars with a target. The scheduled generator defaults to 100.
+- level is an optional local score. Each active day gives 10 XP plus up to five points based on the integer log2 of contributions. Each 250 XP advances a level, starting at one.
+- globe places the 365 days on a sphere. A point is a day, not a geographic location.
+- achievements marks 100 active days, a 30-day run and 1,000 contributions. These are independent of GitHub achievements.
+- wrapped sums the rolling year, counts active days and shows the longest run within that window.
+- rhythm buckets the latest 100 repository commits by UTC committer hour across all authors.
+- sponsors displays up to six names entered with permission. It does not retrieve a list of donors.
+- The README builder packages manually ordered light and dark snapshots and relative paths in a TAR archive.
+- funding, seats and checklist are manual previews only. They never verify income or collect payments.
+
+Use the two-letter language code and light or dark in the filename, e.g. profile-tr-light.svg. The local server and the optional workflow compute a 365-day calendar ending on the current UTC date or yesterday if today has no contributions. A missing calendar is not a zero streak. The parser depends on GitHub HTML and can require updates. GitHub-hosted images may be cached.
+
+## Appearance and templates
+- Select Honey or a custom RGB accent to generate tonal charts. Orbit defaults to multiple colors. Choose mono=1 for tonal charts. Honey, Tugra, Graphite and custom RGB remain tonal. Original brand logos retain their colors.
+- The funding editor formats manual amounts with a currency symbol, ISO code or percentage. No currency conversion takes place.
+- The checklist supports up to five GitHub task lines. The button tool downloads a separate SVG and provides an HTTPS Markdown link.
+- The optional Actions workflow uses its automatically issued token for GitHub REST calls. The server supports a GitHub App installation with read-only metadata and public repositories only.
+
+## Docs
+- [GitHub Pages](https://docs.github.com/en/pages)
+- [GitHub REST API](https://docs.github.com/en/rest)
+- [Setup guide](https://widgets.mrcan.dev/guide-en.html)
+
+## Hosted editor and usage
+- Try [a profile card](https://widgets.mrcan.dev/v1/profile.svg?user=octocat&lang=en&theme=light). Specify user, optional repo=owner/name, theme, lang and palette. Use logo=owner to prefer the repository owner's GitHub avatar. Custom uploaded logos are local snapshots.
+- The button editor has eleven presets including project, sponsorship, coffee, documentation, demo, download, social profiles and stars. Supply actual external URLs. A button file and its Markdown link are separate.
+- [Aggregate counts](https://widgets.mrcan.dev/api/stats) show successful card and data requests where enabled. No unique users, repository adoption, impressions or revenue can be inferred. The site does not process donations.
+- The star link identifies the public Tuğra project. The editor source repository is private.
+
+## Source and support
+- [GitHub Widgets Community](https://github.com/mrcandev/github-widgets-community) includes the editor, Docker server and Actions generator under AGPL-3.0-only.
+- [Sponsor the maintainer](https://github.com/sponsors/mrcandev) to help cover hosting and maintenance.

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://widgets.mrcan.dev/"><title>GitHub README cards · mrcan.dev</title>
+<meta name="description" content="Generate SVG cards for GitHub profiles and repositories. Preview streaks, contributions, languages and releases in 30 languages.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="monogram.png">
+<script src="cards.js" defer></script><script src="site-data.js" defer></script><script src="browser.js" defer></script><script src="bundle.js" defer></script><script src="editor.js" defer></script><script src="appearance.js" defer></script><script src="client.js" defer></script></head>
+<body>
+<header><div class="wrap between">
+<a class="word" dir="ltr" href="./"><i class="brandmark" aria-hidden="true"></i>mrcan.dev <span>/</span><b>Widgets</b></a>
+<nav>
+<a id="sourceLink" class="button repo-link" href="https://github.com/mrcandev/github-widgets-community" aria-label="GitHub Widgets Community" title="GitHub Widgets Community" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.1L7 14.2 2 9.3l6.9-1Z"/></svg><span>GitHub</span></a>
+<a class="sponsor button" aria-label="GitHub Sponsors" title="GitHub Sponsors" href="https://github.com/sponsors/mrcandev" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 21 3 12A5.8 5.8 0 0 1 12 4.8 5.8 5.8 0 0 1 21 12Z"/></svg><span data-t="16">Sponsor</span></a>
+<button id="picker" aria-haspopup="dialog"><img id="flag" alt="" width="23" height="17"><span id="native"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<button id="theme" aria-label="Theme"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg></button>
+</nav></div></header>
+<main class="wrap">
+<div class="hero"><div class="copy"><h1 data-t="1">GitHub cards</h1><p data-t="22">Enter your GitHub username. Add owner/repo to see project cards.</p></div>
+<canvas id="orbit" aria-hidden="true"></canvas>
+<form id="lookup" autocomplete="off">
+<label><span data-t="2">Username</span><div class="entry"><i>@</i><input required dir="ltr" id="user" placeholder="mrcandev" maxlength="39" autocapitalize="off" spellcheck="false" pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,38}"></div></label>
+<label><span id="repoLabel">Repository</span><div class="entry"><svg viewBox="0 0 24 24"><path d="M5 19V5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1 0-4h12M9 7h6"/></svg><input dir="ltr" id="repo" placeholder="SimerayCom/tugra" autocapitalize="off" spellcheck="false" maxlength="140"></div></label>
+<button class="primary" id="generate"><span data-t="3">Generate cards</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+</form>
+<p id="message" role="status" hidden></p></div>
+<div class="between topline"><div class="who"><img width="32" height="32" alt="" id="avatar"><strong id="identity" dir="ltr"></strong><span id="stamp"></span></div><div class="flex"><button id="autoInfo"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></svg><span data-t="17">Auto-refresh</span></button></div></div>
+<div class="between tools"><nav id="filters"><button data-tab="all" data-t="5"></button><button data-tab="profile"></button><button data-tab="repo"></button><button data-tab="goals" data-t="6"></button></nav>
+<div class="flex"><div class="seg" id="columns"><button data-cols="1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/></svg></button><button data-cols="2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></button><button data-cols="3"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></button></div>
+<button id="shortcut" aria-haspopup="dialog"></button><button id="edit" aria-haspopup="dialog"></button><button id="compose">README</button><button id="tune" aria-expanded="false" aria-controls="custom"><svg viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg><span data-t="7"></span></button></div>
+</div>
+<div id="custom" hidden>
+<div class="adjust">
+<label><span data-ap="0"></span><select id="mode"><option value="auto" data-t="10"></option><option value="light" data-t="8"></option><option value="dark" data-t="9"></option></select></label>
+<div><span data-ap="1" id="colorTitle"></span><div class="flex hues" role="group" aria-labelledby="colorTitle"><div id="colors" class="flex"></div><input type="color" id="color" aria-label="RGB"></div></div>
+<label><span id="goalName"></span><input type="number" min="1" max="1000000000" value="100" id="stars" aria-describedby="detailHelp"></label>
+</div>
+<div class="switches">
+<label><input id="motion" type="checkbox" checked><span data-ap="2"></span></label>
+<label><input id="avatars" type="checkbox" checked><span data-ap="3"></span></label>
+<label><input id="icons" type="checkbox" checked><span data-ap="4"></span></label>
+<label><input id="square" type="checkbox" aria-describedby="detailHelp"><span data-ap="5"></span></label>
+<label><input type="checkbox" id="mono" aria-describedby="toneNote"><span id="monoLabel"></span></label>
+<span id="toneNote" role="status"></span>
+</div>
+<div class="between footnote"><span id="detailHelp"></span><button type="button" id="resetAppearance" data-ap="7"></button></div>
+</div>
+<dialog id="editor">
+<div class="between"><h2 id="editTitle"></h2><button class="close">×</button></div>
+<div id="studio"><div class="fields">
+<label><span id="kindLabel"></span><select id="kind"></select></label>
+<div data-kind="funding">
+<div class="twins"><label><span id="fundLabel"></span><input type="number" id="amount" min="0" max="1000000000" step="0.01" value="0"></label>
+<label><span class="goalLabel"></span><input type="number" id="amountGoal" min="0.01" max="1000000000" step="0.01" value="1000"></label></div>
+<div class="twins"><label><span id="currencyLabel"></span><select id="currency"><option>USD</option><option>TRY</option><option>EUR</option><option>GBP</option><option>CHF</option><option>CAD</option><option>BRL</option><option>INR</option><option>JPY</option><option>SAR</option><option>AED</option></select></label>
+<label><span id="formatLabel"></span><select id="moneyStyle"><option value="symbol">$</option><option value="code">USD</option><option value="percent">%</option></select></label></div>
+</div>
+<div data-kind="seats" class="twins"><label><span id="seatLabel"></span><input type="number" id="taken" value="0" min="0"></label><label><span class="goalLabel"></span><input type="number" min="1" value="10" id="capacity"></label></div>
+<div data-kind="checklist">
+<div id="taskRows"></div><button id="moreTask"></button>
+<details><summary>Markdown</summary><textarea id="tasks" rows="5" maxlength="1000" spellcheck="false" dir="auto">- [x] README
+- [ ] CI
+- [ ] v1.0</textarea><small id="taskHint"></small></details></div>
+<div data-kind="sponsors"><label><span id="listLabel"></span><textarea id="supporters" maxlength="200" rows="3" placeholder="@username" dir="auto"></textarea></label><label class="inline"><input type="checkbox" id="consent"><span id="consentText"></span></label></div>
+<div data-kind="project"><label><span id="logoTitle"></span><select id="logoMode"><option value="auto">Auto</option><option value="owner">GitHub</option></select></label><label><span id="iconLabel"></span><input id="ownIcon" type="file" accept="image/png,image/jpeg"></label><small>PNG / JPEG · ≤ 90 KB</small><button id="clearLogo">↺</button></div>
+<div data-kind="button"><label><span id="presetTitle"></span><select id="preset"></select></label>
+<label><span id="btnLabel"></span><input type="text" id="btnText" value="GitHub" maxlength="32"></label>
+<label>URL<input id="btnUrl" type="url" dir="ltr" placeholder="https://…" required></label>
+<div class="twins"><label><span id="shapeLabel"></span><select id="btnIcon"></select></label>
+<label><span id="btnColorLabel"></span><input type="color" id="btnColor" value="#3455c5"></label></div>
+</div>
+<label class="inline" id="demoSwitch"><input type="checkbox" id="examples" checked><span id="demoLabel"></span></label>
+<small id="localNote"></small></div>
+<div class="canvas">
+<div id="previewZone"><img id="customPreview" alt=""></div>
+<div class="flex" id="editActions"><button id="place" class="primary"></button><button id="editSvg">↓ SVG</button></div>
+<div id="linkTools"><textarea readonly id="btnMd" rows="3" dir="ltr" aria-label="Markdown"></textarea><div class="flex"><button id="saveButton" class="primary">↓ SVG</button><button id="copyButton"></button></div></div>
+<p id="editorHint" role="status"></p></div></div></dialog>
+<section id="gallery" aria-label="Widgets"></section>
+<section id="board" hidden aria-labelledby="boardTitle"><div class="between"><h2 id="boardTitle"></h2><a class="button" href="https://github.com/mrcandev/github-widgets-community" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg><span id="starText">Star Widgets</span></a></div><dl id="totals"></dl><p id="statsNote"></p></section>
+<footer class="between"><span dir="ltr">mrcan.dev / Widgets</span><nav><a href="guide.html">Docs</a><a href="https://github.com/mrcandev/github-widgets-community" target="_blank" rel="noopener noreferrer">GitHub</a><a href="agpl.txt">AGPL-3.0</a><a href="notice.txt">Credits</a><a href="llms.txt">llms.txt</a><a href="flags-license.txt">flag-icons</a><a href="icons-license.txt">Devicon</a></nav></footer>
+</main>
+<dialog id="languages"><div class="between"><h2>Language</h2><button class="close">×</button></div><div id="choices"></div></dialog>
+<dialog id="builder"><div class="between"><h2 id="buildTitle">README</h2><button class="close">×</button></div><p id="composerText"></p><div id="queue"></div><textarea id="markdown" dir="ltr" rows="4" readonly aria-label="README"></textarea><div class="flex"><button id="pack" class="primary">↓ README + SVG</button><button id="mdcopy"></button></div></dialog>
+<dialog id="sheet"><div class="between"><h2 id="title"></h2><button class="close">×</button></div><img id="preview" alt=""><p id="warning"></p><div id="snippet"><textarea id="code" rows="6" dir="ltr" aria-label="README HTML" readonly></textarea><div class="flex"><button id="copy" class="primary" data-t="13"></button><button id="light" data-t="8"></button><button id="dark" data-t="9"></button></div></div><div id="how"><a href="guide.html">GitHub Pages &amp; Actions ↗</a></div></dialog>
+</body></html>
