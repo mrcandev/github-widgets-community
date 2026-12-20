@@ -50,10 +50,10 @@ function settings(){
 const svgURI=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
 const manualKeys=['funding','seats','checklist','sponsors'];
 function paint(){
- settings();el('compose').textContent=l[37]+' ('+selected.length+')';el('listLabel').textContent=l[36];el('consentText').textContent=l[41];const o=opts();for(let i=selected.length-1;i>=0;i--){
+ settings();el('listLabel').textContent=l[36];el('consentText').textContent=l[41];const o=opts();for(let i=selected.length-1;i>=0;i--){
   if((!d.days&&calendarKey(selected[i]))||(!d.repo&&projectKey(selected[i])&&!manualKeys.includes(selected[i]))||card(d,selected[i],o,labels).includes('>'+l[29]+'</text>'))selected.splice(i,1)
  }
- el('compose').textContent=l[37]+(selected.length?' ('+selected.length+')':'');
+ syncSelection();
  el('gallery').replaceChildren();
  for(const k of 'streak profile project globe level wrapped achievements languages rhythm contributors sponsors calendar trend weekday peak months goals runs issues files milestone release stars funding seats checklist'.split(' ')){
   const i=keys.indexOf(k);
@@ -66,18 +66,60 @@ function paint(){
   const caption=item.querySelector('span');caption.className='selection';
   let [a,b]=item.querySelectorAll('button');
   const noData=(i<=6&&!d.days)||svg.includes('>'+l[29]+'</text>');
-  a.ariaLabel=img.alt+' README';b.ariaLabel=img.alt+' SVG';
+  const single=tr('Tek kart kodu','Card code','HTML');
+  a.lastChild.textContent=' '+single;
+  a.title=a.ariaLabel=single+' · '+img.alt;b.ariaLabel=img.alt+' SVG';
   a.onclick=()=>{if(noData&&manualKeys.includes(k)){openEditor(k);return}show(fileKey,ex,noData)};
-  if(noData&&manualKeys.includes(k)){a.textContent=editorWord(0);a.ariaLabel=a.textContent+' '+img.alt}
+  if(noData&&manualKeys.includes(k)){a.textContent=editorWord(0);a.title=a.ariaLabel=a.textContent+' '+img.alt}
   else if(manualKeys.includes(k)||k==='project'){
    const pen=document.createElement('button');pen.textContent='✎';pen.title=pen.ariaLabel=editorWord(0)+' · '+img.alt;pen.onclick=()=>openEditor(k);item.querySelector('nav').prepend(pen)
   }
   b.onclick=()=>download(fileKey,o.theme);b.disabled=noData;
-  const add=document.createElement('button');add.className='pick';add.textContent=selected.includes(k)?'✓':'+';
-  add.textContent+=' '+appearanceWords()[selected.includes(k)?9:8];add.ariaLabel=add.textContent+' · '+img.alt;add.title=add.ariaLabel;add.setAttribute('aria-pressed',selected.includes(k));add.disabled=noData;
-  add.onclick=()=>{if(selected.includes(k))selected.splice(selected.indexOf(k),1);else selected.push(k);paint()};
-  caption.append(add);el('gallery').append(item)
+  const add=document.createElement('button');
+  add.className='pick';add.dataset.card=k;add.disabled=noData;
+  caption.append(add);markCard(add,k,img.alt);
+  add.onclick=()=>{
+   const i=selected.indexOf(k);
+   if(i<0)selected.push(k);else selected.splice(i,1);
+   markCard(add,k,img.alt);syncSelection();
+   if(i<0){
+    const items=el('selectionItems');
+    items.scrollLeft=(document.documentElement.dir==='rtl'?-1:1)*items.scrollWidth
+   }
+  };
+  el('gallery').append(item)
  }
+}
+function markCard(button,key,name){
+ const picked=selected.includes(key);
+ const label=appearanceWords()[picked?9:8];
+ button.textContent=picked?tr('✓ Seçildi  ×','✓ Selected  ×','− '+label):'+ '+label;
+ button.title=button.ariaLabel=label+' · '+name;
+ button.setAttribute('aria-pressed',String(picked));
+ button.closest('article')?.classList.toggle('in-readme',picked)
+}
+function syncSelection(){
+ const count=selected.length, words=appearanceWords(), items=el('selectionItems');
+ const number=new Intl.NumberFormat(lang).format(count);
+ el('compose').textContent=l[37]+' ('+number+')';
+ el('compose').disabled=!count;
+ el('selectionStatus').textContent=count
+  ?tr(number+' kart seçildi',number+(count===1?' card selected':' cards selected'),'README · '+number)
+  :tr('README için kartların altındaki “+ README’ye ekle” düğmesini kullan.',
+      'Choose cards with “+ Add to README” below each preview.', '+ '+words[8]);
+ items.replaceChildren();items.hidden=!count;
+ selected.forEach((key,index)=>{
+  const chip=document.createElement('button'),name=l[titleIndex(keys.indexOf(key))];
+  chip.textContent=name+'  ×';chip.ariaLabel=chip.title='README · '+words[9]+' · '+name;
+  chip.onclick=()=>{
+   selected.splice(selected.indexOf(key),1);
+   const pick=el('gallery').querySelector('[data-card="'+key+'"]');
+   if(pick)markCard(pick,key,name);
+   syncSelection();
+   (items.children[index]||items.lastElementChild||pick||el('filters').querySelector('button')).focus({preventScroll:true})
+  };
+  items.append(chip)
+ });
 }
 function filename(k,theme){return k+'-'+lang+'-'+theme+'.svg'}
 function download(k,theme){
@@ -195,9 +237,11 @@ function chosenMarkdown(){
 }
 function drawList(){
  const list=el('queue');list.replaceChildren();
- el('buildTitle').textContent=l[37];el('composerText').textContent=l[42];
+ el('buildTitle').textContent=l[37]+' ('+new Intl.NumberFormat(lang).format(selected.length)+')';
+ el('composerText').textContent=tr('Yalnızca aşağıdaki kartlar pakete girer. Sırayı oklarla değiştir. ZIP dosyasını açınca README.md ve cards klasörünü yan yana tut.','Only the cards below go into the ZIP. Use the arrows to reorder them. Keep README.md next to the cards folder after unzipping.',l[42]);
+ el('pack').textContent='↓ README + SVG (.zip)';
  el('mdcopy').textContent=t[13];el('mdcopy').disabled=el('pack').disabled=!selected.length;
- el('markdown').value=chosenMarkdown();el('compose').textContent=l[37]+' ('+selected.length+')';
+ el('markdown').value=chosenMarkdown();syncSelection();
  for(const [i,k] of selected.entries()){
   const node=document.createElement('div');node.className='queue-item';node.draggable=true;
   const img=new Image();img.src=svgURI(card(d,k,opts(),labels));img.alt=l[titleIndex(keys.indexOf(k))];
@@ -210,14 +254,16 @@ function drawList(){
   for(const [label,move] of [['↑',-1],['↓',1],['×',0]]){
    const b=document.createElement('button');b.textContent=label;b.ariaLabel=label+' '+img.alt;
    b.disabled=i+move<0||i+move>=selected.length;
-   b.onclick=()=>{selected.splice(i,1);if(move)selected.splice(i+move,0,k);paint();drawList()};node.append(b)
+   b.onclick=()=>{selected.splice(i,1);if(move)selected.splice(i+move,0,k);paint();
+    if(!selected.length){el('builder').close();el('markdown').value='';list.replaceChildren();return}
+    drawList()};node.append(b)
   }
   list.append(node)
  }
 }
 el('compose').onclick=()=>{
- if(!selected.length)selected.push(...(d.days?['streak']:[]),'profile',...(d.repo?['project']:[]));
- paint();drawList();el('builder').showModal()
+ if(!selected.length)return;
+ drawList();el('builder').showModal()
 };
 el('mdcopy').onclick=async()=>{try{await navigator.clipboard.writeText(el('markdown').value);el('mdcopy').textContent=t[15]}catch{el('markdown').select();el('mdcopy').textContent='Ctrl+C / ⌘C'}};
 el('pack').onclick=()=>{
