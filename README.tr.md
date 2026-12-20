@@ -30,6 +30,14 @@ Aşağıdaki örnekte `octocat` yerine kendi kullanıcı adını yaz. Okuyucunun
 
 ## Docker ile kurulum
 
+Linux x86-64 üzerinde [hazır imajı](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) çalıştırıp [düzenleyiciyi aç](http://127.0.0.1:18931/?lang=tr). Durdurmak için Ctrl+C tuşlarına bas.
+
+```sh
+docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
+```
+
+ARM64 veya Apple Silicon kullanıyorsan ya da kodu değiştirdiysen imajı Compose ile kaynak koddan derle.
+
 ```sh
 git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community

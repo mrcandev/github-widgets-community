@@ -12,6 +12,14 @@ Remplacez `octocat` par votre identifiant. La carte intégrée se met à jour à
 
 ## Lancer avec Docker
 
+Sous Linux x86-64, lancez [l’image prête à l’emploi](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) et ouvrez [l’éditeur](http://127.0.0.1:18931/?lang=fr). Appuyez sur Ctrl+C pour arrêter le conteneur.
+
+```sh
+docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
+```
+
+Pour ARM64, Apple Silicon ou vos propres modifications, construisez l’image à partir du code source avec Compose.
+
 ```sh
 git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community

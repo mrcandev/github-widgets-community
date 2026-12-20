@@ -12,6 +12,14 @@ Sustituye `octocat` por tu nombre de usuario. La tarjeta enlazada se actualiza c
 
 ## Ejecutar con Docker
 
+En Linux x86-64, ejecuta la [imagen precompilada](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) y abre [el editor](http://127.0.0.1:18931/?lang=es). Pulsa Ctrl+C para detener el contenedor.
+
+```sh
+docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
+```
+
+Para ARM64, Apple Silicon o cambios locales, crea la imagen desde el código fuente con Compose.
+
 ```sh
 git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community

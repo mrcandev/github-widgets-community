@@ -32,6 +32,14 @@ The editor offers 26 designs in 30 languages. A live URL refreshes on request. G
 
 ## Run the editor with Docker
 
+On Linux x86-64, start the [prebuilt image](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) and open [the editor](http://127.0.0.1:18931/). Press Ctrl+C to stop it.
+
+```sh
+docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
+```
+
+For ARM64, Apple silicon or local changes, build from source with Compose.
+
 ```sh
 git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community

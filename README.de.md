@@ -12,6 +12,14 @@ Ersetze `octocat` durch deinen Benutzernamen. Die verlinkte Karte wird bei Bedar
 
 ## Mit Docker starten
 
+Unter Linux x86-64 kannst du das [fertige Image](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) starten und den [Editor öffnen](http://127.0.0.1:18931/?lang=de). Mit Strg+C stoppst du den Container.
+
+```sh
+docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
+```
+
+Für ARM64, Apple Silicon oder eigene Änderungen baust du das Image mit Compose aus dem Quellcode.
+
 ```sh
 git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community
