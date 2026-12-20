@@ -2,14 +2,28 @@
 
 <p><strong><img src="public/flags/gb.svg" width="20" alt=""/> English</strong> · <a href="README.tr.md"><img src="public/flags/tr.svg" width="20" alt=""/> Türkçe</a> · <a href="README.de.md"><img src="public/flags/de.svg" width="20" alt=""/> Deutsch</a> · <a href="README.es.md"><img src="public/flags/es.svg" width="20" alt=""/> Español</a> · <a href="README.fr.md"><img src="public/flags/fr.svg" width="20" alt=""/> Français</a></p>
 
-Turn a public GitHub username or repository into SVG cards for your README. [Open the editor](https://widgets.mrcan.dev/?lang=en), choose a card and copy the embed. You can also run the editor on your own server or generate the files with GitHub Actions.
+Create SVG cards for a GitHub profile or repository. [Try the editor](https://widgets.mrcan.dev/?lang=en) without signing in or run it locally.
+
+## Quick start · [Docker](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) (Linux x86-64) · [ARM64 / Apple Silicon](#build)
+
+```sh
+docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
+```
+
+Open the [local editor](http://127.0.0.1:18931/?lang=en), enter `octocat` and select the streak card. Press Ctrl+C in the terminal to stop the container.
+
+To display the card in your README, replace `octocat` with your username in this hosted example.
+
+```md
+![GitHub contribution streak](https://widgets.mrcan.dev/v1/streak.svg?user=octocat&theme=dark&lang=en)
+```
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://widgets.mrcan.dev/v1/streak.svg?user=mrcandev&amp;lang=en&amp;theme=dark">
   <img alt="Ömer’s GitHub contribution streak and daily activity" width="680" src="https://widgets.mrcan.dev/v1/streak.svg?user=mrcandev&amp;lang=en&amp;theme=light">
 </picture>
 
-## Add a card
+## Light and dark themes
 
 Replace `octocat` with your username. GitHub chooses the image that matches the reader’s theme.
 
@@ -30,13 +44,11 @@ The editor offers 26 designs in 30 languages. A live URL refreshes on request. G
 
 [Card reference](public/llms-full.txt) · [Markdown and theme examples](https://widgets.mrcan.dev/guide-en.html)
 
-## Run the editor with Docker
+> If port `18931` is busy, use `-p 127.0.0.1:18932:18931` and open the editor on port `18932`.
 
-On Linux x86-64, start the [prebuilt image](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) and open [the editor](http://127.0.0.1:18931/). Press Ctrl+C to stop it.
+<a id="build"></a>
 
-```sh
-docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
-```
+## Build from source
 
 For ARM64, Apple silicon or local changes, build from source with Compose.
 

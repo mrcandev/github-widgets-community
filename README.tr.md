@@ -2,14 +2,28 @@
 
 <p><a href="README.md"><img src="public/flags/gb.svg" width="20" alt=""/> English</a> · <strong><img src="public/flags/tr.svg" width="20" alt=""/> Türkçe</strong> · <a href="README.de.md"><img src="public/flags/de.svg" width="20" alt=""/> Deutsch</a> · <a href="README.es.md"><img src="public/flags/es.svg" width="20" alt=""/> Español</a> · <a href="README.fr.md"><img src="public/flags/fr.svg" width="20" alt=""/> Français</a></p>
 
-GitHub profilindeki katkıları, bir deponun dil dağılımını veya son sürümünü README’de gösterebilirsin. [Düzenleyiciyi aç](https://widgets.mrcan.dev/?lang=tr), kullanıcı adını gir ve kartın altındaki **README** düğmesine bas. Depo kartları için `sahip/depo` alanını da doldur.
+GitHub profiline veya proje README’ne katkı serisi, dil dağılımı ve sürüm kartları ekle. [Düzenleyiciyi](https://widgets.mrcan.dev/?lang=tr) üye olmadan deneyebilir veya kendi bilgisayarında çalıştırabilirsin.
+
+## Hızlı başlangıç · [Docker](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) (Linux x86-64) · [ARM64 / Apple Silicon](#build)
+
+```sh
+docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
+```
+
+[Yerel düzenleyiciyi aç](http://127.0.0.1:18931/?lang=tr), kullanıcı adına `octocat` yaz ve katkı serisi kartını seç. Kapsayıcıyı durdurmak için terminalde Ctrl+C tuşlarına bas.
+
+Kartı README’nde göstermek için aşağıdaki satırda `octocat` yerine kendi kullanıcı adını yaz. Bu örnek herkese açık kart adresini kullanır.
+
+```md
+![GitHub katkı serisi](https://widgets.mrcan.dev/v1/streak.svg?user=octocat&theme=dark&lang=tr)
+```
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://widgets.mrcan.dev/v1/streak.svg?user=mrcandev&amp;theme=dark&amp;lang=tr">
   <img alt="Ömer’in katkı serisi ve son yedi günün dağılımı" width="680" src="https://widgets.mrcan.dev/v1/streak.svg?user=mrcandev&amp;theme=light&amp;lang=tr">
 </picture>
 
-## İlk kartın
+## Açık ve koyu tema
 
 Aşağıdaki örnekte `octocat` yerine kendi kullanıcı adını yaz. Okuyucunun temasına göre açık veya koyu kart gelir.
 
@@ -28,13 +42,11 @@ Aşağıdaki örnekte `octocat` yerine kendi kullanıcı adını yaz. Okuyucunun
 
 26 kart tasarımı ve 30 dil var. Canlı kartlar istek geldikçe yenilenir. GitHub’ın görsel önbelleği nedeniyle son katkılar gecikmeli görünebilir. İndirdiğin SVG o anki değerleri korur. Elle girdiğin tutarlar, görevler ve logolar tarayıcıda işlenir. SVG’yi yayımlarsan içindekileri okuyucular da görür.
 
-## Docker ile kurulum
+> `18931` portu doluysa komutta `-p 127.0.0.1:18932:18931` kullan ve düzenleyiciyi `18932` portundan aç.
 
-Linux x86-64 üzerinde [hazır imajı](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) çalıştırıp [düzenleyiciyi aç](http://127.0.0.1:18931/?lang=tr). Durdurmak için Ctrl+C tuşlarına bas.
+<a id="build"></a>
 
-```sh
-docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
-```
+## Kaynak koddan derleme
 
 ARM64 veya Apple Silicon kullanıyorsan ya da kodu değiştirdiysen imajı Compose ile kaynak koddan derle.
 

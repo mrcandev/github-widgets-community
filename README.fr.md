@@ -2,7 +2,15 @@
 
 <p><a href="README.md"><img src="public/flags/gb.svg" width="20" alt=""/> English</a> · <a href="README.tr.md"><img src="public/flags/tr.svg" width="20" alt=""/> Türkçe</a> · <a href="README.de.md"><img src="public/flags/de.svg" width="20" alt=""/> Deutsch</a> · <a href="README.es.md"><img src="public/flags/es.svg" width="20" alt=""/> Español</a> · <strong><img src="public/flags/fr.svg" width="20" alt=""/> Français</strong></p>
 
-Affichez vos contributions GitHub ou les langages d’un dépôt public dans votre README. Saisissez votre identifiant dans [l’éditeur](https://widgets.mrcan.dev/?lang=fr), puis copiez le code sous la carte de votre choix.
+Créez des cartes SVG pour votre profil GitHub ou un dépôt. [Essayez l’éditeur](https://widgets.mrcan.dev/?lang=fr) sans inscription ou lancez-le en local.
+
+## Démarrage rapide · [Docker](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) (Linux x86-64) · [ARM64 / Apple Silicon](#build)
+
+```sh
+docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
+```
+
+Ouvrez [l’éditeur local](http://127.0.0.1:18931/?lang=fr), saisissez `octocat` et choisissez la carte des jours consécutifs de contribution. Appuyez sur Ctrl+C dans le terminal pour arrêter le conteneur.
 
 Remplacez `octocat` par votre identifiant. La carte intégrée se met à jour à la demande. Le fichier SVG téléchargé conserve les valeurs du moment.
 
@@ -10,13 +18,11 @@ Remplacez `octocat` par votre identifiant. La carte intégrée se met à jour à
 ![Contributions sur GitHub](https://widgets.mrcan.dev/v1/streak.svg?user=octocat&theme=dark&lang=fr)
 ```
 
-## Lancer avec Docker
+> Si le port `18931` est occupé, utilisez `-p 127.0.0.1:18932:18931` et ouvrez l’éditeur sur le port `18932`.
 
-Sous Linux x86-64, lancez [l’image prête à l’emploi](https://github.com/users/mrcandev/packages/container/package/github-widgets-community) et ouvrez [l’éditeur](http://127.0.0.1:18931/?lang=fr). Appuyez sur Ctrl+C pour arrêter le conteneur.
+<a id="build"></a>
 
-```sh
-docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
-```
+## Compiler à partir du code source
 
 Pour ARM64, Apple Silicon ou vos propres modifications, construisez l’image à partir du code source avec Compose.
 
