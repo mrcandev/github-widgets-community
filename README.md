@@ -20,10 +20,10 @@ Replace `octocat` with your username. GitHub chooses the image that matches the 
 </picture>
 ```
 
-For a repository card, set `repo` to the owner and repository name. Here’s how we track the language mix in [Tuğra](https://github.com/SimerayCom/tugra).
+For a repository card, set `repo` to the owner and repository name. Here’s how we track the language mix in [Tugra](https://github.com/SimerayCom/tugra).
 
 ```md
-![Languages in Tuğra](https://widgets.mrcan.dev/v1/languages.svg?user=mrcandev&repo=SimerayCom/tugra&theme=dark&lang=en)
+![Languages in Tugra](https://widgets.mrcan.dev/v1/languages.svg?user=mrcandev&repo=SimerayCom/tugra&theme=dark&lang=en)
 ```
 
 The editor offers 26 designs in 30 languages. A live URL refreshes on request. GitHub’s image cache can delay the next update. Download an SVG to keep a snapshot. The editor keeps custom logos, checklists and sponsorship amounts in your browser. Anything you publish in a snapshot becomes visible to readers.
