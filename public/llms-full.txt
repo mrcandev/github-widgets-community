@@ -46,7 +46,7 @@ Use the two-letter language code and light or dark in the filename, e.g. profile
 - Try [a profile card](https://widgets.mrcan.dev/v1/profile.svg?user=octocat&lang=en&theme=light). Specify user, optional repo=owner/name, theme, lang and palette. Use logo=owner to prefer the repository owner's GitHub avatar. Custom uploaded logos are local snapshots.
 - The button editor has eleven presets including project, sponsorship, coffee, documentation, demo, download, social profiles and stars. Supply actual external URLs. A button file and its Markdown link are separate.
 - [Aggregate counts](https://widgets.mrcan.dev/api/stats) show successful card and data requests where enabled. No unique users, repository adoption, impressions or revenue can be inferred. The site does not process donations.
-- The star link identifies the public Tuğra project. The editor source repository is private.
+- The star button opens [GitHub Widgets Community](https://github.com/mrcandev/github-widgets-community). The editor and self-hosted server are open source.
 
 ## Source and support
 - [GitHub Widgets Community](https://github.com/mrcandev/github-widgets-community) includes the editor, Docker server and Actions generator under AGPL-3.0-only.

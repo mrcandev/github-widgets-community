@@ -1,6 +1,6 @@
 # GitHub Widgets Community
 
-[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
+<p><a href="README.md"><img src="public/flags/gb.svg" width="20" alt=""/> English</a> · <a href="README.tr.md"><img src="public/flags/tr.svg" width="20" alt=""/> Türkçe</a> · <a href="README.de.md"><img src="public/flags/de.svg" width="20" alt=""/> Deutsch</a> · <a href="README.es.md"><img src="public/flags/es.svg" width="20" alt=""/> Español</a> · <strong><img src="public/flags/fr.svg" width="20" alt=""/> Français</strong></p>
 
 Affichez vos contributions GitHub ou les langages d’un dépôt public dans votre README. Saisissez votre identifiant dans [l’éditeur](https://widgets.mrcan.dev/?lang=fr), puis copiez le code sous la carte de votre choix.
 

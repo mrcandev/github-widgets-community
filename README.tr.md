@@ -1,6 +1,6 @@
 # GitHub Widgets Community
 
-[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
+<p><a href="README.md"><img src="public/flags/gb.svg" width="20" alt=""/> English</a> · <strong><img src="public/flags/tr.svg" width="20" alt=""/> Türkçe</strong> · <a href="README.de.md"><img src="public/flags/de.svg" width="20" alt=""/> Deutsch</a> · <a href="README.es.md"><img src="public/flags/es.svg" width="20" alt=""/> Español</a> · <a href="README.fr.md"><img src="public/flags/fr.svg" width="20" alt=""/> Français</a></p>
 
 GitHub profilindeki katkıları, bir deponun dil dağılımını veya son sürümünü README’de gösterebilirsin. [Düzenleyiciyi aç](https://widgets.mrcan.dev/?lang=tr), kullanıcı adını gir ve kartın altındaki **README** düğmesine bas. Depo kartları için `sahip/depo` alanını da doldur.
 

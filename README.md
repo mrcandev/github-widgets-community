@@ -1,6 +1,6 @@
 # GitHub Widgets Community
 
-[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
+<p><strong><img src="public/flags/gb.svg" width="20" alt=""/> English</strong> · <a href="README.tr.md"><img src="public/flags/tr.svg" width="20" alt=""/> Türkçe</a> · <a href="README.de.md"><img src="public/flags/de.svg" width="20" alt=""/> Deutsch</a> · <a href="README.es.md"><img src="public/flags/es.svg" width="20" alt=""/> Español</a> · <a href="README.fr.md"><img src="public/flags/fr.svg" width="20" alt=""/> Français</a></p>
 
 Turn a public GitHub username or repository into SVG cards for your README. [Open the editor](https://widgets.mrcan.dev/?lang=en), choose a card and copy the embed. You can also run the editor on your own server or generate the files with GitHub Actions.
 

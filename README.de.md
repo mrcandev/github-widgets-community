@@ -1,6 +1,6 @@
 # GitHub Widgets Community
 
-[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
+<p><a href="README.md"><img src="public/flags/gb.svg" width="20" alt=""/> English</a> · <a href="README.tr.md"><img src="public/flags/tr.svg" width="20" alt=""/> Türkçe</a> · <strong><img src="public/flags/de.svg" width="20" alt=""/> Deutsch</strong> · <a href="README.es.md"><img src="public/flags/es.svg" width="20" alt=""/> Español</a> · <a href="README.fr.md"><img src="public/flags/fr.svg" width="20" alt=""/> Français</a></p>
 
 Zeige deine GitHub-Aktivität oder die Sprachen eines öffentlichen Repositorys direkt in der README. Gib im [Editor](https://widgets.mrcan.dev/?lang=de) deinen Benutzernamen ein und kopiere den Code unter der gewünschten Karte.
 
