@@ -10,6 +10,24 @@ Créez des cartes SVG pour votre profil GitHub ou un dépôt. [Essayez l’édit
 docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
 ```
 
+Quand l’éditeur est prêt, cette ligne s’affiche dans le terminal. Laissez le terminal ouvert pendant que vous utilisez l’éditeur.
+
+```text
+Local widget studio ready
+```
+
+Pour vérifier que le serveur local répond, exécutez cette commande dans un autre terminal. Si vous avez changé de port, utilisez le nouveau port ici aussi.
+
+```sh
+curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Réponse attendue
+
+```json
+{"ok":true}
+```
+
 Ouvrez [l’éditeur local](http://127.0.0.1:18931/?lang=fr), saisissez `octocat` et choisissez la carte des jours consécutifs de contribution. Appuyez sur Ctrl+C dans le terminal pour arrêter le conteneur.
 
 Remplacez `octocat` par votre identifiant. La carte intégrée se met à jour à la demande. Le fichier SVG téléchargé conserve les valeurs du moment.
@@ -31,6 +49,12 @@ git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community
 docker compose up --build -d --wait
 curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Réponse attendue
+
+```json
+{"ok":true}
 ```
 
 Ouvrez [l’éditeur local](http://127.0.0.1:18931/?lang=fr). Pour afficher les images dans un README public, rendez le serveur accessible à GitHub via HTTPS.

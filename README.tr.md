@@ -10,6 +10,24 @@ GitHub profiline veya proje README’ne katkı serisi, dil dağılımı ve sür�
 docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
 ```
 
+Düzenleyici hazır olduğunda terminalde şu satır görünür. Düzenleyiciyi kullanırken terminali açık bırak.
+
+```text
+Local widget studio ready
+```
+
+Yerel sunucuyu kontrol etmek için ikinci bir terminalde şu komutu çalıştır. Portu değiştirdiysen burada da aynı portu kullan.
+
+```sh
+curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Beklenen yanıt
+
+```json
+{"ok":true}
+```
+
 [Yerel düzenleyiciyi aç](http://127.0.0.1:18931/?lang=tr), kullanıcı adına `octocat` yaz ve katkı serisi kartını seç. Kapsayıcıyı durdurmak için terminalde Ctrl+C tuşlarına bas.
 
 Kartı README’nde göstermek için aşağıdaki satırda `octocat` yerine kendi kullanıcı adını yaz. Bu örnek herkese açık kart adresini kullanır.
@@ -55,6 +73,12 @@ git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community
 docker compose up --build -d --wait
 curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Beklenen yanıt
+
+```json
+{"ok":true}
 ```
 
 [Yerel düzenleyiciye git](http://127.0.0.1:18931/?lang=tr). Portu değiştirmek için başlatmadan önce `WIDGET_PORT` değerini ayarla. Durdurmak için `docker compose down` çalıştır.

@@ -10,6 +10,24 @@ Crea tarjetas SVG para tu perfil de GitHub o para un repositorio. [Prueba el edi
 docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
 ```
 
+Cuando el editor esté listo, verás esta línea en la terminal. Déjala abierta mientras uses el editor.
+
+```text
+Local widget studio ready
+```
+
+Para comprobar que el servidor local responde, ejecuta este comando en otra terminal. Si cambiaste el puerto, usa el nuevo puerto aquí también.
+
+```sh
+curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Respuesta esperada
+
+```json
+{"ok":true}
+```
+
 Abre el [editor local](http://127.0.0.1:18931/?lang=es), escribe `octocat` y elige la tarjeta de racha de contribuciones. Pulsa Ctrl+C en la terminal para detener el contenedor.
 
 Sustituye `octocat` por tu nombre de usuario. La tarjeta enlazada se actualiza cuando se consulta. El SVG descargado conserva los datos del momento de la descarga.
@@ -31,6 +49,12 @@ git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community
 docker compose up --build -d --wait
 curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Respuesta esperada
+
+```json
+{"ok":true}
 ```
 
 Abre [el editor local](http://127.0.0.1:18931/?lang=es). Para que GitHub pueda mostrar las imágenes en un README público, el servidor debe ser accesible por HTTPS.

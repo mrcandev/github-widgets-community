@@ -10,6 +10,24 @@ Create SVG cards for a GitHub profile or repository. [Try the editor](https://wi
 docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
 ```
 
+Once the editor is ready, the terminal shows this line. Leave the terminal open while you use the editor.
+
+```text
+Local widget studio ready
+```
+
+To check the local server, run this in a second terminal. If you changed the port, use that port here.
+
+```sh
+curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Expected response
+
+```json
+{"ok":true}
+```
+
 Open the [local editor](http://127.0.0.1:18931/?lang=en), enter `octocat` and select the streak card. Press Ctrl+C in the terminal to stop the container.
 
 To display the card in your README, replace `octocat` with your username in this hosted example.
@@ -57,6 +75,12 @@ git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community
 docker compose up --build -d --wait
 curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Expected response
+
+```json
+{"ok":true}
 ```
 
 Open [the local editor](http://127.0.0.1:18931/). Set `WIDGET_PORT` before starting Compose to change the host port. Stop it with `docker compose down`.

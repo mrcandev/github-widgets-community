@@ -10,6 +10,24 @@ Erstelle SVG-Karten für dein GitHub-Profil oder ein Repository. [Probiere den E
 docker run --rm -p 127.0.0.1:18931:18931 --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/mrcandev/github-widgets-community:latest
 ```
 
+Sobald der Editor bereit ist, erscheint diese Zeile im Terminal. Lass das Terminal geöffnet, solange du den Editor verwendest.
+
+```text
+Local widget studio ready
+```
+
+Prüfe den lokalen Server in einem zweiten Terminal. Wenn du den Port geändert hast, passe ihn auch hier an.
+
+```sh
+curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Erwartete Antwort
+
+```json
+{"ok":true}
+```
+
 Öffne den [lokalen Editor](http://127.0.0.1:18931/?lang=de), gib `octocat` ein und wähle die Karte für deine Beitragsserie. Mit Strg+C im Terminal stoppst du den Container.
 
 Ersetze `octocat` durch deinen Benutzernamen. Die verlinkte Karte wird bei Bedarf aktualisiert. Eine heruntergeladene SVG-Datei behält den Stand vom Zeitpunkt des Downloads.
@@ -31,6 +49,12 @@ git clone https://github.com/mrcandev/github-widgets-community.git
 cd github-widgets-community
 docker compose up --build -d --wait
 curl -fsS http://127.0.0.1:18931/healthz
+```
+
+Erwartete Antwort
+
+```json
+{"ok":true}
 ```
 
 Öffne den [lokalen Editor](http://127.0.0.1:18931/?lang=de). Für Bilder in einer öffentlichen README braucht GitHub eine öffentlich erreichbare HTTPS-Adresse.
